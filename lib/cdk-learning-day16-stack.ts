@@ -14,7 +14,10 @@ export class CdkLearningDay16Stack extends cdk.Stack {
         },
       });
 
-      const role = new iam.Role(this, 'RoleForPrDiff', { assumedBy: principal, });
+      const role = new iam.Role(this, 'RoleForPrDiff', { 
+        assumedBy: principal,
+        description: 'Role for cdk diff on pull requests',
+      });
 
       role.addToPolicy(new iam.PolicyStatement({
         actions: ['sts:AssumeRole'],
