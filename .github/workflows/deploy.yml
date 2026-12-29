@@ -1,0 +1,37 @@
+name: Deploy
+
+# いつ動くか
+on:
+  push:
+    branches:
+      - main
+
+
+# GitHubのトークンに与える権限
+permissions:
+  id-token: write
+  contents: read  # コードを読む
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      # コードを取ってくる
+      - uses: actions/checkout@v7
+
+      # Node.jsを用意する
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      
+      # AWS認証
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: arn:aws:iam::909672483542:role/CdkLearningDay16Stack-RoleForDeployD189E95F-EHflOaaoVu1j
+          aws-region: ap-northeast-1
+
+      # package-lock.json のとおりにいれる
+      - run: npm ci
+
+      - run: npx cdk deploy --require-approval never
