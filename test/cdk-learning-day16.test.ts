@@ -1,17 +1,12 @@
-// import * as cdk from 'aws-cdk-lib/core';
-// import { Template } from 'aws-cdk-lib/assertions';
-// import * as CdkLearningDay16 from '../lib/cdk-learning-day16-stack';
+import * as cdk from 'aws-cdk-lib/core';
+import { Template } from 'aws-cdk-lib/assertions';
+import * as CdkLearningDay16 from '../lib/cdk-learning-day16-stack';
 
-// example test. To run these tests, uncomment this file along with the
-// example resource in lib/cdk-learning-day16-stack.ts
-test('SQS Queue Created', () => {
-//   const app = new cdk.App();
-//     // WHEN
-//   const stack = new CdkLearningDay16.CdkLearningDay16Stack(app, 'MyTestStack');
-//     // THEN
-//   const template = Template.fromStack(stack);
-
-//   template.hasResourceProperties('AWS::SQS::Queue', {
-//     VisibilityTimeout: 300
-//   });
+test('IAMロールが2つ作られる', () => {
+   const app = new cdk.App();
+     // WHEN
+   const stack = new CdkLearningDay16.CdkLearningDay16Stack(app, 'MyTestStack');
+     // THEN
+   const template = Template.fromStack(stack);
+   template.resourceCountIs('AWS::IAM::Role', 2);
 });
