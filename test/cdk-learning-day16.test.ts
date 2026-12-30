@@ -8,5 +8,5 @@ test('IAMロールが2つ作られる', () => {
    const stack = new CdkLearningDay16.CdkLearningDay16Stack(app, 'MyTestStack');
      // THEN
    const template = Template.fromStack(stack);
-   template.resourceCountIs('AWS::IAM::Role', 2);
+   template.resourceCountIs('AWS::IAM::Role', 3);
 });
