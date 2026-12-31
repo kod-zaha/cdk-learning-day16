@@ -19,6 +19,7 @@ export class CdkLearningDay16Stack extends cdk.Stack {
       description: 'Role for cdk diff on pull requests',
     });
 
+
     role.addToPolicy(new iam.PolicyStatement({
       actions: ['sts:AssumeRole'],
       resources: ['arn:aws:iam::909672483542:role/cdk-hnb659fds-lookup-role-909672483542-ap-northeast-1'],
