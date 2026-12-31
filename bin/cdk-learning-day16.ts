@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import * as cdk from 'aws-cdk-lib/core';
 import { CdkLearningDay16Stack } from '../lib/cdk-learning-day16-stack';
+import { AppStack } from '../lib/app-stack';
 
 const app = new cdk.App();
 new CdkLearningDay16Stack(app, 'CdkLearningDay16Stack', {
@@ -17,4 +18,21 @@ new CdkLearningDay16Stack(app, 'CdkLearningDay16Stack', {
   // env: { account: '123456789012', region: 'us-east-1' },
 
   /* For more information, see https://docs.aws.amazon.com/cdk/latest/guide/environments.html */
+});
+
+
+new AppStack(app, 'AppStack-dev', {
+  vpcCidr: '10.0.0.0/16',
+  maxAzs: 1,
+  natGateways: 1,
+  instanceType: 't3.micro',
+  patchOperation: 'Install',
+});
+
+new AppStack(app, 'AppStack-prod', {
+  vpcCidr: '10.1.0.0/16',
+  maxAzs: 2,
+  natGateways: 2,
+  instanceType: 't3.small',
+  patchOperation: 'Scan',
 });

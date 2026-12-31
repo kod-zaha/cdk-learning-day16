@@ -34,4 +34,4 @@ jobs:
       # package-lock.json のとおりにいれる
       - run: npm ci
 
-      - run: npx cdk deploy --require-approval never
+      - run: npx cdk deploy --require-approval never AppStack-dev
